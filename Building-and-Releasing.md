@@ -66,6 +66,6 @@ Releases are built from the Xcode project.
 
 ## Repository security
 
-Dependabot checks the Go module and Swift package weekly, using `.github/dependabot.yml`. Dependabot alerts and security updates, secret scanning with push protection, and private vulnerability reporting are enabled in the repository's settings. CodeQL uses GitHub's default setup, so it has no workflow file.
+Dependabot checks GitHub Actions, the Go module and the Swift package weekly, using `.github/dependabot.yml`. Dependabot alerts and security updates, secret scanning with push protection, and private vulnerability reporting are enabled in the repository's settings. CodeQL runs from `.github/workflows/codeql.yml` on pushes, pull requests and weekly. It uses a workflow because GitHub's default setup skips Swift.
 
 The app and repository need no secrets. Notarization runs locally in Xcode.

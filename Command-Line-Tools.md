@@ -16,6 +16,7 @@ numident-cli search <data-dir> [options]
 numident-cli bench <data-dir> [--sets ...] [--concurrency N]
 numident-cli index <data-dir>
 numident-cli index-info <data-dir>
+numident-cli convert <csv|-> <out.txt> --set <SET> [--report FILE]
 ```
 
 | Command | Purpose |
@@ -26,6 +27,7 @@ numident-cli index-info <data-dir>
 | `bench` | Measure read speed |
 | `index` | Build or rebuild `LASTNAME-INDEX` |
 | `index-info` | Show what the index covers |
+| `convert` | Rebuild a fixed-width file from a CSV |
 
 ### Search options
 
@@ -51,6 +53,22 @@ For example:
 ```bash
 numident-cli search /path/to/NUMIDENT --last SMITH --first EDWARD --sets NUMSS5,NUMDEATH
 ```
+
+### Converting CSV files
+
+```text
+numident-cli convert <csv|-> <out.txt> --set NUMSS5|NUMCLM|NUMDEATH [--report FILE]
+```
+
+This rebuilds the fixed-width files the app reads from a CSV whose fields, joined together, make a whole record. `CSVConverter.swift` does the work.
+
+- **Safe to rerun:** it never overwrites an existing file, and writes `<out>.partial` until the output is complete.
+- **Malformed rows:** rows with the wrong field count or width are skipped and listed by number, without their contents. An unmatched quote stops the conversion.
+- **Unchanged data:** bytes are copied as they are, and the right line ending is added for the set. A CSV with masked records produces masked records.
+
+Name each output `<SET>NN_PU.txt` and put it in that set's folder.
+
+The logic matched real NUMCLM CSV files when first written as a script. The tool itself has been tested only on synthetic data, and CSV files for NUMSS5 and NUMDEATH haven't been seen. Check the output with `numident-cli health`, and compare a few records before relying on it.
 
 ## numident-gen
 

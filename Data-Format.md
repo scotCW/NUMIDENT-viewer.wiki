@@ -4,7 +4,7 @@ The app reads NARA's public-use NUMIDENT release. Each set ships as files number
 
 The data files aren't in this repository, and this project doesn't know of a current official download. NARA released these files, but it may no longer host them.
 
-The files used to develop this app came from [sortedbyname.com](https://sortedbyname.com/sources/numident.html). **This project is not affiliated with that site and has not vetted it.** It currently publishes CSV files rather than the `.txt` files it used to distribute. The app reads only the `.txt` format described below, so CSV files must be converted first, and this repository has no tool for that.
+The files used to develop this app came from [sortedbyname.com](https://sortedbyname.com/sources/numident.html). **This project is not affiliated with that site and has not vetted it.** It currently publishes CSV files rather than the `.txt` files it used to distribute. The app reads only the `.txt` format described below, so CSV files must be converted first with [`numident-cli convert`](Command-Line-Tools#converting-csv-files).
 
 ## Record sizes
 

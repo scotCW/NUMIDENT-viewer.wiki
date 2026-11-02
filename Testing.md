@@ -1,4 +1,4 @@
-The 35 unit tests in `swift/Tests/NumidentCoreTests` cover `NumidentCore`. Run them from `swift/`:
+The 44 unit tests in `swift/Tests/NumidentCoreTests` cover `NumidentCore`. Run them from `swift/`:
 
 ```bash
 swift test
@@ -13,6 +13,7 @@ They need no data drive. They generate their own synthetic data, and also use a 
 | `ScannerTests.swift` | The line scanner and SSN lookups |
 | `SearchEngineTests.swift` | Progress, cancellation, result limits, set selection, I/O errors and person merging |
 | `LastNameIndexTests.swift` | Building the index and using it in searches |
+| `CSVConverterTests.swift` | CSV parsing, record rebuilding, skipped rows and refusing to overwrite |
 | `GoldenLines.swift` | Sample lines used by the other tests, not tests itself |
 
 ## Test data

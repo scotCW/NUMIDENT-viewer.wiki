@@ -22,6 +22,7 @@ The Swift package in `swift/` has one library, three executables and a test targ
 | `Scanner.swift` | The streaming line scanner and SSN binary search |
 | `SearchEngine.swift` | Runs a search and reports its progress |
 | `LastNameIndex.swift` | Reads and builds the optional last-name index |
+| `CSVConverter.swift` | Rebuilds fixed-width files from CSV |
 | `Person.swift` | Merges an SSN's records and writes coverage notes |
 | `Synthetic.swift` | The test data generator |
 
