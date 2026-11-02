@@ -22,6 +22,5 @@ NUMIDENT Viewer is a native macOS app for searching the National Archives' publi
 | `go/` | An earlier web version, now deprecated |
 | `gramps-forms/` | Gramps Form addon definitions for NUMIDENT sources |
 | `docs/nara/` | NARA's record layout PDFs |
-| `PLAN.md` | The original plan. Parts of it describe the Go version |
 
 The data files aren't in the repository: see [Getting the files](Data-Format#getting-the-files). The code is licensed under the Unlicense. This project is not affiliated with or endorsed by SSA or NARA.
