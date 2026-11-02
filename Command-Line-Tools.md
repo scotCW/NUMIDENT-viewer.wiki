@@ -1,0 +1,71 @@
+Neither tool is in the release DMG. Build them from `swift/`:
+
+```bash
+swift build -c release --product numident-cli
+swift build -c release --product numident-gen
+```
+
+`./build-app.sh` also puts a universal `numident-cli` in `dist/`.
+
+## numident-cli
+
+```text
+numident-cli health <data-dir>
+numident-cli ssn <data-dir> <SSN> [--sets NUMSS5,NUMCLM,NUMDEATH]
+numident-cli search <data-dir> [options]
+numident-cli bench <data-dir> [--sets ...] [--concurrency N]
+numident-cli index <data-dir>
+numident-cli index-info <data-dir>
+```
+
+| Command | Purpose |
+|---|---|
+| `health` | Print the dataset health report |
+| `ssn` | Look up one SSN |
+| `search` | Run a search |
+| `bench` | Measure read speed |
+| `index` | Build or rebuild `LASTNAME-INDEX` |
+| `index-info` | Show what the index covers |
+
+### Search options
+
+| Option | Meaning |
+|---|---|
+| `--last`, `--first`, `--middle` | Name parts |
+| `--mode exact\|prefix\|soundex` | How names match |
+| `--other-names` | Include SS-5 other and signature names |
+| `--dob-from`, `--dob-to` | Birth year range |
+| `--death-from`, `--death-to` | Death year range |
+| `--city`, `--state` | Birthplace |
+| `--father-first`, `--father-last` | Father's name |
+| `--mother-first`, `--mother-last` | Mother's name |
+| `--sex male\|female\|unknown` | Sex |
+| `--sets` | Comma-separated sets to read |
+| `--concurrency N` | Files read at once |
+| `--limit N` | Stop after this many matches |
+| `--quiet` | Reduce output |
+| `--no-index` | Ignore the last-name index |
+
+For example:
+
+```bash
+numident-cli search /path/to/NUMIDENT --last SMITH --first EDWARD --sets NUMSS5,NUMDEATH
+```
+
+## numident-gen
+
+This writes made-up data in the exact real format, including record sizes, line endings, out-of-order blocks, `Z` separators, partial dates and multiple death postings.
+
+```bash
+swift run -c release numident-gen /tmp/fixture --fixture
+swift run -c release numident-gen /tmp/synth1g --target-gb 1
+```
+
+| Option | Meaning |
+|---|---|
+| `--fixture` | A preset with NUMCLM 02–11 missing and NUMDEATH03 truncated |
+| `--target-gb N` | Roughly how much data to write |
+| `--persons N` | How many people to generate |
+| `--seed N` | Random seed |
+| `--missing SET:numbers` | Leave out files, such as `NUMCLM:2-11` |
+| `--truncate SET:numbers` | Truncate files, such as `NUMDEATH:3` |
