@@ -1,4 +1,4 @@
-The 44 unit tests in `swift/Tests/NumidentCoreTests` cover `NumidentCore`. Run them from `swift/`:
+The 49 unit tests in `swift/Tests/NumidentCoreTests` cover `NumidentCore`. Run them from `swift/`:
 
 ```bash
 swift test

@@ -62,8 +62,9 @@ numident-cli convert <csv|-> <out.txt> --set NUMSS5|NUMCLM|NUMDEATH [--report FI
 
 This rebuilds the fixed-width files the app reads from a CSV whose fields, joined together, make a whole record. `CSVConverter.swift` does the work.
 
-- **Safe to rerun:** it never overwrites an existing file, and writes `<out>.partial` until the output is complete.
-- **Malformed rows:** rows with the wrong field count or width are skipped and listed by number, without their contents. An unmatched quote stops the conversion.
+- **Safe to rerun:** it never overwrites an existing file, and writes `<out>.partial` until the output is complete. Only one conversion can write a given output at a time.
+- **Malformed rows:** rows with the wrong field count or width are skipped and listed by their line number in the CSV, without their contents. An unmatched quote stops the conversion, and so do 1,000 skipped rows with no record written, which usually means the wrong set.
+- **Header:** a header row is optional.
 - **Unchanged data:** bytes are copied as they are, and the right line ending is added for the set. A CSV with masked records produces masked records.
 
 Name each output `<SET>NN_PU.txt` and put it in that set's folder.
